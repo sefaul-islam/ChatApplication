@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: Ai_ChatBot
+  ai:
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          model: gemini-2.5-flash # The model used for generation
+        embedding:
+          text:
+            model: text-embedding-004 # The model used for chunking/RAG
