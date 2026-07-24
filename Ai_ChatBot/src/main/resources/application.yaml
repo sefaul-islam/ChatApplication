@@ -5,8 +5,20 @@ spring:
     google:
       genai:
         api-key: ${GEMINI_API_KEY}
+        transport: REST
         chat:
-          model: gemini-2.5-flash # The model used for generation
+          model: gemini-3.5-flash
         embedding:
+          api-key: ${GEMINI_API_KEY}
           text:
-            model: text-embedding-004 # The model used for chunking/RAG
+            model: gemini-embedding-001
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: NONE
+        dimensions: 3072
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/chatbot}
+    username: ${SPRING_DATASOURCE_USERNAME:chatbot}
+    password: ${SPRING_DATASOURCE_PASSWORD:changeme}
+    driver-class-name: org.postgresql.Driver
